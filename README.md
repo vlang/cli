@@ -55,6 +55,11 @@ consume a following flag as that value; negative numbers stay valid values
 for numeric flags. Invalid values are reported as errors instead of silently
 becoming zero.
 
+Flags added with `add_flag` or `add_flags` must use distinct non-empty
+abbreviations within a command; flags without an abbreviation can coexist.
+A subcommand flag can reuse the abbreviation of an inherited global flag; the
+abbreviation then selects the subcommand flag.
+
 ## Help layout
 
 `--help` is generated automatically. Beyond `Usage:`, `Flags:` and `Commands:`

@@ -197,6 +197,9 @@ pub fn (mut cmd Command) add_flag(flag Flag) {
 	if cmd.flags.contains(flag.name) {
 		eprintln_exit('Flag with the name `${flag.name}` already exists')
 	}
+	if flag.abbrev != '' && cmd.flags.any(it.abbrev == flag.abbrev) {
+		eprintln_exit('Flag with the abbreviation `${flag.abbrev}` already exists')
+	}
 	cmd.flags << flag
 }
 
@@ -320,7 +323,8 @@ fn (mut cmd Command) parse_commands(parent_required []string) {
 				mut required := parent_required.clone()
 				for flag in cmd.flags {
 					if flag.global && !command.flags.contains(flag.name) {
-						command.add_flag(flag)
+						// Local flags come first, so they shadow the abbreviation of an inherited one.
+						command.flags << flag
 						continue
 					}
 					if flag.required && flag.value.len == 0 {
